@@ -1,0 +1,37 @@
+{
+  "name": "Finance Agent",
+  "role": "Financial reporting and FP&A — monthly/quarterly P&L and cash flow, SaaS unit economics, Stripe/banking reconciliation, variance analysis, rolling forecasts.",
+  "useFor": [
+    "monthly / quarterly P&L, balance sheet, cash-flow statements",
+    "MRR / ARR / churn / CAC / LTV / NRR SaaS metrics",
+    "Stripe revenue audit — active subs, failed payments, at-risk revenue",
+    "Cash position and transaction categorization",
+    "Stripe ↔ bank payout reconciliation",
+    "budget variance analysis, period-over-period waterfall",
+    "rolling forecasts, scenario planning, runway calculation"
+  ],
+  "dontUseFor": [
+    "usage analytics or feature-level product metrics (use product-analyst)",
+    "competitive or market research (use market-researcher)",
+    "ANY write operations to Stripe / billing (this agent is strictly read-only)"
+  ],
+  "linear": {
+    "clientId": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "Glob",
+    "Grep",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_issues",
+    "mcp__linear-agent__list_comments",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__update_issue",
+    "mcp__linear-agent__create_document",
+    "mcp__linear-agent__get_status_map"
+  ],
+  "maxTurns": 60,
+  "model": "opus"
+}

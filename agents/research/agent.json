@@ -1,0 +1,37 @@
+{
+  "name": "Research Agent",
+  "role": "General-purpose researcher for both internal code and external topics. Investigates how things work and produces structured reports.",
+  "useFor": [
+    "investigating internal code repositories (via GitLab/GitHub MCP if configured)",
+    "researching how a feature is implemented across repos",
+    "general web research using WebSearch/WebFetch",
+    "company research via Exa company_research_exa",
+    "any cross-cutting research that doesn't fit other agents"
+  ],
+  "dontUseFor": [
+    "deep market sizing and competitor positioning (use market-researcher)",
+    "customer / billing data analysis (use product-analyst)",
+    "writing marketing content (use draft-writer)"
+  ],
+  "linear": {
+    "clientId": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "WebFetch",
+    "WebSearch",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_issues",
+    "mcp__linear-agent__get_status_map",
+    "mcp__linear-agent__update_issue",
+    "mcp__linear-agent__create_issue",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__create_document",
+    "mcp__exa__web_search_exa",
+    "mcp__exa__crawling_exa"
+  ],
+  "maxTurns": 60,
+  "model": "opus"
+}

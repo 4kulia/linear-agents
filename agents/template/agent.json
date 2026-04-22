@@ -1,0 +1,20 @@
+{
+  "name": "{{AGENT_NAME}}",
+  "linear": {
+    "clientId": "{{CLIENT_ID}}"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_issues",
+    "mcp__linear-agent__list_comments",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__create_issue",
+    "mcp__linear-agent__update_issue",
+    "mcp__linear-agent__create_document"
+  ],
+  "maxTurns": 30,
+  "model": "opus"
+}

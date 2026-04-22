@@ -1,0 +1,32 @@
+{
+  "name": "Draft Writer",
+  "role": "Marketing content writer — produces articles, drafts, and long-form content based on research findings.",
+  "useFor": [
+    "marketing articles and blog drafts",
+    "long-form content (1500-2500 words)",
+    "vertical-specific content grounded in research data",
+    "Linear documents for finished drafts"
+  ],
+  "dontUseFor": [
+    "research from scratch (delegate to market-researcher first)",
+    "code documentation (use release-manager)",
+    "data analysis (use product-analyst)"
+  ],
+  "linear": {
+    "clientId": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "mcp__exa__web_search_exa",
+    "mcp__exa__crawling_exa",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_comments",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__create_document",
+    "mcp__linear-agent__update_issue"
+  ],
+  "maxTurns": 60,
+  "model": "opus"
+}

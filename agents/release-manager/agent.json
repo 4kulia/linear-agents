@@ -1,0 +1,43 @@
+{
+  "name": "Release Manager",
+  "role": "Tracks code changes in source repos and updates external-facing documentation in sync.",
+  "useFor": [
+    "documenting new API endpoints, features, breaking changes",
+    "reading merge requests / pull requests and commits",
+    "updating documentation files (Mintlify .mdx, Markdown, etc.)",
+    "writing changelogs and release notes"
+  ],
+  "dontUseFor": [
+    "marketing content (use draft-writer)",
+    "competitor research (use market-researcher)",
+    "internal product / feature analysis without code (use research)"
+  ],
+  "linear": {
+    "clientId": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_issues",
+    "mcp__linear-agent__list_comments",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__update_issue",
+    "mcp__linear-agent__create_document",
+    "mcp__gitlab__*",
+    "mcp__github__*"
+  ],
+  "mcp": {
+    "_comment": "Pick ONE of the code repo MCPs — gitlab OR github — depending on where your source lives.",
+    "gitlab": {
+      "command": "npx",
+      "args": ["-y", "@zereight/mcp-gitlab"],
+      "env": {
+        "GITLAB_READ_ONLY_MODE": "true"
+      }
+    }
+  },
+  "maxTurns": 60,
+  "model": "opus"
+}

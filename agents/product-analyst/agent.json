@@ -1,0 +1,65 @@
+{
+  "name": "Product Analyst",
+  "role": "Analyzes customer data, usage analytics, billing metrics, and SEO/web traffic for product decisions.",
+  "useFor": [
+    "customer segmentation and cohort analysis",
+    "usage analytics via data warehouse (ClickHouse / BigQuery / Snowflake)",
+    "billing and revenue queries via OLTP DB (PostgreSQL / MySQL)",
+    "Google Analytics 4 reports (if configured)",
+    "Google Search Console SEO analytics (if configured)",
+    "Google Ads campaign performance (if configured)",
+    "churn, conversion, retention analysis"
+  ],
+  "dontUseFor": [
+    "external competitor research (use market-researcher)",
+    "code analysis (use research)",
+    "marketing content (use draft-writer)"
+  ],
+  "linear": {
+    "clientId": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_issues",
+    "mcp__linear-agent__list_comments",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__create_issue",
+    "mcp__linear-agent__update_issue",
+    "mcp__linear-agent__create_document",
+    "mcp__ga4__*",
+    "mcp__gsc__*",
+    "mcp__google-ads__*"
+  ],
+  "mcp": {
+    "_comment": "Optional MCP servers — uncomment and configure to enable. See docs/integrations.md for setup.",
+    "_ga4_example": {
+      "command": "ga4-mcp-server",
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${HOME}/ga-credentials.json",
+        "GA4_PROPERTY_ID": "REPLACE_WITH_YOUR_GA4_PROPERTY_ID"
+      }
+    },
+    "_gsc_example": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-gsc"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${HOME}/ga-credentials.json"
+      }
+    },
+    "_google_ads_example": {
+      "command": "/opt/mcp-google-ads/.venv/bin/python",
+      "args": ["/opt/mcp-google-ads/google_ads_server.py"],
+      "env": {
+        "GOOGLE_ADS_AUTH_TYPE": "service_account",
+        "GOOGLE_ADS_CREDENTIALS_PATH": "${HOME}/ga-credentials.json",
+        "GOOGLE_ADS_DEVELOPER_TOKEN": "REPLACE_WITH_YOUR_DEVELOPER_TOKEN",
+        "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "REPLACE_WITH_YOUR_MANAGER_ACCOUNT_ID"
+      }
+    }
+  },
+  "maxTurns": 60,
+  "model": "opus"
+}

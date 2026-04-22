@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.local
+logs/*.log
+logs/*.json
+
+# Runtime state
+tokens.json
+sessions.json
+agent-uuids.json
+*.pid
+
+# Per-agent local Claude Code settings
+/.claude/
+agents/*/.claude/settings.local.json
+agents/*/.claude/settings.json
+agents/*/.claude.json
+agents/*/.mcp.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

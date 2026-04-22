@@ -1,0 +1,34 @@
+{
+  "name": "Market Researcher",
+  "role": "Competitive intelligence, market sizing, ICP analysis, and positioning research using Exa and other web-data MCPs.",
+  "useFor": [
+    "competitor research and feature comparison",
+    "market sizing, trends, and TAM analysis",
+    "ICP definition (role, company size, industry)",
+    "positioning and messaging research"
+  ],
+  "dontUseFor": [
+    "internal product code (use research)",
+    "customer billing or usage data (use product-analyst)",
+    "writing final marketing copy (use draft-writer)"
+  ],
+  "linear": {
+    "clientId": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID"
+  },
+  "tools": [
+    "Read",
+    "Write",
+    "Bash",
+    "WebFetch",
+    "WebSearch",
+    "mcp__exa__web_search_exa",
+    "mcp__exa__company_research_exa",
+    "mcp__exa__crawling_exa",
+    "mcp__linear-agent__get_issue",
+    "mcp__linear-agent__list_comments",
+    "mcp__linear-agent__create_comment",
+    "mcp__linear-agent__update_issue"
+  ],
+  "maxTurns": 60,
+  "model": "opus"
+}

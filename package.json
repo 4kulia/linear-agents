@@ -1,0 +1,25 @@
+{
+  "name": "linear-agents",
+  "version": "0.1.0",
+  "description": "Self-hosted framework to run Claude Code CLI agents inside Linear, triggered by @mention or delegation.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4kulia/linear-agents.git"
+  },
+  "homepage": "https://github.com/4kulia/linear-agents#readme",
+  "bugs": {
+    "url": "https://github.com/4kulia/linear-agents/issues"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "fastify": "^5.2.0",
+    "@linear/sdk": "^29.0.0"
+  }
+}
