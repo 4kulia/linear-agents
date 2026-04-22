@@ -14,15 +14,15 @@ async function getClientForAgent(agentName) {
 }
 
 // Default client — uses first available agent token or API key
-function getDefaultClient() {
+async function getDefaultClient() {
   // Try API key first
   if (process.env.LINEAR_API_KEY && !process.env.LINEAR_API_KEY.includes("xxxxx")) {
     return new LinearClient({ apiKey: process.env.LINEAR_API_KEY });
   }
 
-  // Fall back to first available agent token
+  // Fall back to first available agent token (auto-refreshes if expired)
   for (const [name, config] of Object.entries(AGENTS)) {
-    const token = getAgentToken(config.clientId);
+    const token = await getAgentTokenAsync(config.clientId);
     if (token) return new LinearClient({ accessToken: token });
   }
 
@@ -30,7 +30,7 @@ function getDefaultClient() {
 }
 
 async function getIssueDetails(issueId, agentName) {
-  const client = agentName ? await getClientForAgent(agentName) : getDefaultClient();
+  const client = agentName ? await getClientForAgent(agentName) : await getDefaultClient();
   const issue = await client.issue(issueId);
   const state = await issue.state;
   const labels = await issue.labels();
@@ -51,12 +51,12 @@ function hasLabel(issue, labelName) {
 }
 
 async function addComment(issueId, body, agentName) {
-  const client = agentName ? await getClientForAgent(agentName) : getDefaultClient();
+  const client = agentName ? await getClientForAgent(agentName) : await getDefaultClient();
   return client.createComment({ issueId, body });
 }
 
 async function updateIssueState(issueId, stateName, teamId, agentName) {
-  const client = agentName ? await getClientForAgent(agentName) : getDefaultClient();
+  const client = agentName ? await getClientForAgent(agentName) : await getDefaultClient();
   const team = await client.team(teamId);
   const states = await team.states();
   const state = states.nodes.find((s) => s.name === stateName);
@@ -65,13 +65,13 @@ async function updateIssueState(issueId, stateName, teamId, agentName) {
 }
 
 async function createSubIssue({ parentId, teamId, title, description, agentName }) {
-  const client = agentName ? await getClientForAgent(agentName) : getDefaultClient();
+  const client = agentName ? await getClientForAgent(agentName) : await getDefaultClient();
   return client.createIssue({ parentId, teamId, title, description });
 }
 
 // Walk parent chain to find root issue ID (for shared session support)
 async function getRootIssueId(issueId, agentName) {
-  const client = agentName ? await getClientForAgent(agentName) : getDefaultClient();
+  const client = agentName ? await getClientForAgent(agentName) : await getDefaultClient();
   let currentId = issueId;
   const visited = new Set();
   while (true) {
