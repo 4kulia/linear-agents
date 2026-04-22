@@ -1,5 +1,7 @@
 # linear-agents
 
+![A Linear board showing agents delivering work across Todo, In Review, and Done columns](assets/linear-board.png)
+
 Self-hosted framework to run Claude Code CLI agents inside Linear, triggered by @mention or delegation.
 
 Each agent is its own Linear app with its own OAuth identity, so comments, delegations, and handoffs are attributed correctly. Agents coordinate by creating sub-issues and reassigning to each other — the same mechanic humans use.
