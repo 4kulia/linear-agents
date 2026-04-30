@@ -117,6 +117,31 @@ The trade-off: you do the Linear-UI OAuth-app creation once per agent. There's n
 
 `setup-agent.sh` automates this by opening the authorize URL in your browser (`open` on mac, `xdg-open` on linux). You just click "Install" in Linear, the callback fires, and the script continues.
 
+## MCP scopes (and the footgun)
+
+Claude Code supports three MCP scopes, with very different visibility rules:
+
+| Scope | Stored in | Visible from |
+|---|---|---|
+| `local` (default) | `~/.claude.json` under `projects.<cwd>` | Only when `claude` runs from that exact `cwd` |
+| `project` | `<project>/.mcp.json` (committed) | Any `claude` process running in that project dir |
+| `user` | `~/.claude.json` at top level | Every `claude` process for that user, regardless of cwd |
+
+**The footgun:** `claude mcp add` defaults to `local`. If you run it from your home directory to install a "shared" MCP, it gets bound to your home directory as the project. Agents spawned from `agents/<name>/` cwd won't see it — and `claude mcp list` from inside the agent dir won't list it either. The MCP is registered, just invisible from the spawn context.
+
+**Rule of thumb for this project:**
+
+- **`linear-agent`** — `setup-agent.sh` installs it `-s project` (per-agent), because each agent has its own OAuth token. Project-scoped is correct here.
+- **Shared MCPs (Exa, DataForSEO, GitLab, GitHub)** — install `-s user`. Without the flag they'll work in your test shell but break on the next `agent-runner` spawn.
+- **Per-agent MCPs that need credentials from `.env`** (GA4, Google Ads — see `product-analyst/agent.json`) — declared in `agent.json`'s `mcp` field, written into the project `.mcp.json` by `agent-runner` at every spawn, with empty env values auto-populated from `process.env`.
+
+**Diagnosing**: from the agent directory on the VM, `claude mcp list` shows what *that* spawn context sees. If a user-scoped MCP is missing there, it's local-scoped to the wrong cwd. Fix with:
+
+```bash
+claude mcp remove <name>
+claude mcp add -s user <name> ...   # the -s user is the fix
+```
+
 ## Troubleshooting
 
 ### Webhook not firing
@@ -135,6 +160,7 @@ Most common causes:
 - `claude login` not run on the VM, or token expired
 - Missing env for an MCP the agent's `agent.json` lists
 - `settings.json` or `.mcp.json` missing in the agent directory (run `setup-agent.sh` again)
+- Shared MCP (Exa, DataForSEO, etc.) installed with default *local* scope instead of `-s user` — see [MCP scopes](#mcp-scopes-and-the-footgun)
 
 ### Agent acts as the wrong user
 

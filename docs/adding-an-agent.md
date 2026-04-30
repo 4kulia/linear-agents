@@ -52,11 +52,13 @@ Edit `agents/<agent-name>/agent.json`:
     "mcp__github__*"
   ],
   "mcp": {
-    // Per-agent MCP servers the framework spawns alongside Claude.
-    // Shared MCPs (exa, ga4) are usually installed globally with `claude mcp add -s user`.
+    // Per-agent MCP servers spawned by agent-runner with credentials from .env.
+    // Use this for MCPs that need agent-specific config or credentials.
   }
 }
 ```
+
+If your agent depends on a shared MCP (Exa, DataForSEO, etc.), install it `-s user` once on the VM — listing it in `tools` only allowlists it; the MCP itself has to actually be registered for Claude Code to load it. See [`architecture.md` § MCP scopes](architecture.md#mcp-scopes-and-the-footgun) for why `-s user` matters and how to debug missing MCPs.
 
 ### Step 5: Add skills (optional but recommended)
 
